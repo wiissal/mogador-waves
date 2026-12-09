@@ -1,0 +1,66 @@
+.intro {
+  position: relative;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 2rem;
+  background-color: var(--color-cream);
+}
+
+.intro__brand {
+  position: absolute;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.intro__headline {
+  position: relative;
+}
+
+.intro__title {
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.intro__play {
+  position: absolute;
+  top: 0;
+  right: 8%;
+  width: clamp(56px, 7vw, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--color-sand);
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s ease;
+}
+
+.intro__play:hover {
+  transform: scale(1.08);
+}
+
+.intro__play-icon {
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  border-left: 14px solid var(--color-white);
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+}
+
+.intro__footer {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 2rem;
+  right: 2rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
