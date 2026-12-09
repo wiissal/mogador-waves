@@ -1,4 +1,5 @@
 * {
+  /* the default styles */
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -7,6 +8,7 @@
 }
 
 body {
+  /* Background image for the body */
   background-image: url(https://images.pexels.com/photos/1324352/pexels-photo-1324352.jpeg);
   background-position: center;
   background-size: cover;
@@ -38,18 +40,20 @@ header {
   justify-content: center;
   align-items: center;
   text-align: center;
-  background: url('https://images.pexels.com/photos/5231815/pexels-photo-5231815.jpeg') center/cover no-repeat;
+  background: url("https://images.pexels.com/photos/5231815/pexels-photo-5231815.jpeg")
+    center/cover no-repeat;
   color: white;
   position: relative;
 }
-.hero::after {/*to decorate the hero section *
+.hero::after {
+  /*to decorate the hero section *
   content: ''; /* required for pseudo-element */
   position: absolute;
-  top: 0; 
+  top: 0;
   left: 0;
   width: 100%; /* cover the full hero */
   height: 100%;
-  background: rgba(0,0,0,0.5); /* semi-transparent */
+  background: rgba(0, 0, 0, 0.5); /* semi-transparent */
   z-index: 0; /* stays behind the text */
 }
 
@@ -57,7 +61,7 @@ header {
   max-width: 800px;
   position: relative;
   z-index: 1;
- text-align: center;
+  text-align: center;
 }
 
 .hero h1 {
@@ -90,8 +94,8 @@ header {
   align-items: center;
   justify-content: space-between;
   height: 80px;
-  margin: 0 ;
-  position:static;
+  margin: 0;
+  position: static;
   top: 0;
   backdrop-filter: blur(10px);
   width: 100%;
@@ -120,6 +124,7 @@ header {
 
 /* CTA Button */
 .button .cta-btn {
+  /*button in navbar */
   padding: 8px 16px;
   border: none;
   border-radius: 4px;
@@ -170,7 +175,7 @@ button {
 .card-program {
   display: flex;
   justify-content: center;
-  gap: 20px;
+  gap: 10px;
   margin-bottom: 30px;
 }
 .card {
@@ -178,7 +183,7 @@ button {
   border-radius: 12px;
   padding: 15px;
   background-color: white;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   text-align: center;
   transition: 0.3s;
 }
@@ -200,7 +205,7 @@ button {
 }
 .card:hover {
   transform: translateY(-10px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
 /* Location */
@@ -210,7 +215,8 @@ button {
   gap: 20px;
   color: white;
 }
-.box { max-width: 600px;
+.box {
+  max-width: 600px;
   text-align: center;
 }
 iframe {
@@ -236,17 +242,17 @@ iframe:hover {
   gap: 30px;
 }
 #program-details div {
-  background:#339dd5;
+  background: #339dd5;
   padding: 30px;
   border-radius: 20px;
   color: white;
   text-align: center;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   transition: 0.3s;
 }
 #program-details div:hover {
   transform: translateY(-10px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
 /* Weather */
@@ -270,7 +276,7 @@ iframe:hover {
   padding: 20px;
   border-radius: 12px;
   width: 150px;
-  box-shadow: 0 4px 8px rgba(37,37,37,0.1);
+  box-shadow: 0 4px 8px rgba(37, 37, 37, 0.1);
   transition: 0.3s;
 }
 .weather-card h3 {
@@ -280,12 +286,11 @@ iframe:hover {
   text-transform: uppercase;
   align-items: center;
   justify-content: center;
-    display: flex;
-
+  display: flex;
 }
 .weather-card:hover {
   transform: translateY(-7px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 /* Contact Section */
 .contact-section {
@@ -351,7 +356,6 @@ iframe:hover {
   color: #222;
 }
 
-
 /* Footer */
 .footer-content {
   padding: 20px;
@@ -360,7 +364,9 @@ iframe:hover {
   margin-top: 40px;
   color: black;
 }
-.copyright { font-size: 14px; }
+.copyright {
+  font-size: 14px;
+}
 
 /* Hamburger */
 .hamburger {
@@ -385,21 +391,37 @@ iframe:hover {
 
 /* Mobile */
 @media (max-width: 768px) {
-  .hamburger { display: flex; }
+  /* Adjust layout for smaller screens */
+  .hamburger {
+    display: flex;
+  }
   .navMenu {
     display: none;
     flex-direction: column;
     position: absolute;
     top: 70px;
     right: 0;
-    background: rgba(0,0,0,0.9);
+    background: rgba(0, 0, 0, 0.9);
     width: 200px;
     padding: 20px;
     border-radius: 0 0 0 10px;
   }
-  .navMenu.open { display: flex; }
-  .about { flex-direction: column; padding: 20px; }
-  .container-program { flex-direction: column; }
-  .container-location { flex-direction: column; text-align: center; }
-  iframe { width: 100%; height: 300px; }
+  .navMenu.open {
+    display: flex;
+  }
+  .about {
+    flex-direction: column;
+    padding: 20px;
+  }
+  .container-program {
+    flex-direction: column;
+  }
+  .container-location {
+    flex-direction: column;
+    text-align: center;
+  }
+  iframe {
+    width: 100%;
+    height: 300px;
+  }
 }
