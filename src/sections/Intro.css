@@ -30,6 +30,7 @@
   line-height: 1;
   letter-spacing: -0.045em;
   text-align: center;
+  text-shadow: 0 13px 2px rgba(60, 40, 20, 0.12);
 }
 
 .intro__play-wrap {
