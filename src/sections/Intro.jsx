@@ -12,14 +12,24 @@ function Intro() {
         </h1>
 
         <button className="intro__play" aria-label="Play video">
+          <video
+            className="intro__play-video"
+            src="/videos/hero.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
           <span className="intro__play-icon" />
         </button>
       </div>
 
       <div className="intro__footer">
-        <span># <LiveClock /></span>
+        <span>
+          # <LiveClock />
+        </span>
         <span>Riding since 2020</span>
-        <span># Essaouira, Morocco</span>
+        <span>// Essaouira, Morocco</span>
       </div>
     </section>
   );
