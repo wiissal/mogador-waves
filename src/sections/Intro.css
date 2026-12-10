@@ -8,11 +8,7 @@
   background-color: var(--color-cream);
 }
 
-.intro__filters {
-  position: absolute;
-  width: 0;
-  height: 0;
-}
+
 
 .intro__brand {
   position: absolute;
@@ -25,23 +21,22 @@
 
 .intro__headline {
   position: relative;
-  perspective: 800px;
+  
 }
 
 .intro__title {
-  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-size: clamp(3rem, 9.5vw, 10rem);
   font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  line-height: 1;
+  letter-spacing: -0.045em;
   text-align: center;
-  filter: url(#wave-filter);
 }
 
 .intro__play {
   position: absolute;
   top: 50%;
-  right: -4%;
-  width: clamp(90px, 11vw, 150px);
+  right: 6%;
+  width: clamp(90px, 11vw, 160px);
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
