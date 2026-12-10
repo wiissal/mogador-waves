@@ -1,7 +1,9 @@
+import Intro from "./sections/Intro";
+
 function App() {
   return (
     <main>
-      <h1>Mogador Waves</h1>
+      <Intro />
     </main>
   );
 }
