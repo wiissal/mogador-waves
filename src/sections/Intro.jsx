@@ -5,7 +5,6 @@ import WaveText from "../components/WaveText";
 import Logo from "../components/Logo";
 import "./Intro.css";
 
-
 const TEXT_DURATION = 3;
 
 function Intro({ onPlay }) {
@@ -25,7 +24,9 @@ function Intro({ onPlay }) {
   return (
     <section className="intro">
       <p className="intro__brand">
-         <Logo className="intro__brand-logo" />Mogador Waves</p>
+        <Logo className="intro__brand-logo" />
+        Mogador Waves
+      </p>
 
       <div className="intro__headline">
         <WaveText
@@ -77,7 +78,10 @@ function Intro({ onPlay }) {
         <span>
           {"//"} <LiveClock />
         </span>
-        <span>Riding since 2020</span>
+        <span className="intro__since">
+          <Logo className="intro__since-logo" />
+          Riding since 2020
+        </span>
         <span>{"//"} Essaouira, Morocco</span>
       </div>
     </section>

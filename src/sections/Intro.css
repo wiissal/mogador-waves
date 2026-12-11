@@ -28,6 +28,17 @@
   height: 1.25rem;
   flex-shrink: 0;
 }
+.intro__since {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.intro__since-logo {
+  width: 1.6rem;
+  height: 1rem;
+}
 .intro__headline {
   position: relative;
   
