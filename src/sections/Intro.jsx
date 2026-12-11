@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { motion } from "motion/react";
 import LiveClock from "../components/LiveClock";
 import WaveText from "../components/WaveText";
+import Logo from "../components/Logo";
 import "./Intro.css";
 
 
@@ -23,7 +24,8 @@ function Intro({ onPlay }) {
 
   return (
     <section className="intro">
-      <p className="intro__brand">Mogador Waves</p>
+      <p className="intro__brand">
+         <Logo className="intro__brand-logo" />Mogador Waves</p>
 
       <div className="intro__headline">
         <WaveText
