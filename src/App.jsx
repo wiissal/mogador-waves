@@ -5,6 +5,7 @@ import VideoReveal from "./components/VideoReveal";
 import Navbar from "./components/Navbar";
 import Schedule from "./sections/Schedule";
 import About from "./sections/About";
+import Camps from "./sections/Camps";
 
 function App() {
   const [revealOrigin, setRevealOrigin] = useState(null);
@@ -24,6 +25,7 @@ function App() {
             <Hero startTime={videoTime} onVideoReady={() => setHeroReady(true)} />
               <About />
             <Schedule />
+            <Camps />
           </>
         )}
       </main>

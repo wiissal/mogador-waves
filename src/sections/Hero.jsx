@@ -30,6 +30,7 @@ function Hero({ startTime = 0, onVideoReady }) {
     <section
       className="hero"
       id="home"
+      data-theme="dark"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
