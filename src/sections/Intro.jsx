@@ -24,7 +24,7 @@ function Intro({ onPlay }) {
   return (
     <section className="intro">
       <p className="intro__brand">
-        <Logo className="intro__brand-logo" />
+        <Logo className="intro__brand-logo" mono />
         Mogador Waves
       </p>
 
@@ -79,7 +79,7 @@ function Intro({ onPlay }) {
           {"//"} <LiveClock />
         </span>
         <span className="intro__since">
-          <Logo className="intro__since-logo" />
+          <Logo className="intro__since-logo" mono />
           Riding since 2020
         </span>
         <span>{"//"} Essaouira, Morocco</span>
