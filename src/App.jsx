@@ -4,6 +4,7 @@ import Hero from "./sections/Hero";
 import VideoReveal from "./components/VideoReveal";
 import Navbar from "./components/Navbar";
 import Schedule from "./sections/Schedule";
+import About from "./sections/About";
 
 function App() {
   const [revealOrigin, setRevealOrigin] = useState(null);
@@ -21,6 +22,7 @@ function App() {
         {showSite && (
           <>
             <Hero startTime={videoTime} onVideoReady={() => setHeroReady(true)} />
+              <About />
             <Schedule />
           </>
         )}
