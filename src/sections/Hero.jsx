@@ -6,7 +6,7 @@ import "./Hero.css";
 
 const SPRING = { stiffness: 110, damping: 16, mass: 0.7 };
 
-function Hero({ startTime = 0 }) {
+function Hero({ startTime = 0, onVideoReady }) {
   const ctaWrapRef = useRef(null);
   const ctaX = useSpring(0, SPRING);
   const ctaY = useSpring(0, SPRING);
@@ -43,6 +43,7 @@ function Hero({ startTime = 0 }) {
         onLoadedMetadata={(e) => {
           e.currentTarget.currentTime = startTime;
         }}
+        onSeeked= {()=> onVideoReady?.()}
       />
 
       <div className="hero__grid" aria-hidden="true" />
