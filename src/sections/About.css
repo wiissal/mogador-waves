@@ -1,0 +1,83 @@
+.about {
+  position: relative;
+  padding: 22svh 2rem 8rem;
+  background-color: var(--color-cream);
+  color: var(--color-black);
+}
+
+.about__label {
+  margin-bottom: 3rem;
+  font-size: 0.75rem;
+}
+
+/* Headline in columns 1–5, text in columns 6–8 */
+.about__intro {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  align-items: end;
+  margin-bottom: 6rem;
+}
+
+.about__title {
+  grid-column: 1 / 6;
+  font-size: clamp(2.75rem, 6.5vw, 6.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.about__text {
+  grid-column: 6 / 9;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgba(11, 11, 11, 0.75);
+}
+
+/* 4 spots in a row, separated by thin lines like grid cells */
+.about__spots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  list-style: none;
+  border-top: 1px solid rgba(11, 11, 11, 0.15);
+}
+
+.about__spot {
+  min-height: 16rem;
+  padding: 2rem 1.5rem 0;
+  border-right: 1px solid rgba(11, 11, 11, 0.15);
+}
+
+.about__spot:first-child {
+  padding-left: 0;
+}
+
+.about__spot:last-child {
+  border-right: none;
+}
+
+.about__spot-number {
+  font-size: 0.75rem;
+  color: rgba(11, 11, 11, 0.5);
+}
+
+.about__spot-name {
+  margin: 2.5rem 0 0.35rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.about__spot-tag {
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  color: var(--color-ocean);
+}
+
+.about__spot-text {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(11, 11, 11, 0.7);
+}
