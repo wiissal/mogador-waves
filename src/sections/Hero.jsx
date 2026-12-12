@@ -14,6 +14,7 @@ function Hero({ startTime = 0 }) {
           e.currentTarget.currentTime = startTime;
         }}
       />
+      <div className="hero__grid" aria-hidden="true" />
     </section>
   );
 }
