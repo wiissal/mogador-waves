@@ -11,7 +11,7 @@ const LINKS = [
   { label: "Camps", href: "#camps" },
 ];
 
-function Navbar() {
+function Navbar({ onOpenSpots }) {
   const { scrollY } = useScroll();
   const [compact, setCompact] = useState(false);
   const [theme, setTheme] = useState("dark");
@@ -47,7 +47,8 @@ function Navbar() {
       </nav>
 
       <div className="navbar__icons">
-        <button type="button" aria-label="Favourites">
+        <button type="button" aria-label="Riders' favourite spots"
+        onClick={onOpenSpots}>
           <Heart size={20} strokeWidth={1.5} />
         </button>
         
