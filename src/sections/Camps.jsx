@@ -13,7 +13,7 @@ const fadeUp = {
 
 function Camps() {
   return (
-    <section className="camps" id="camps">
+    <section className="camps" id="camps" data-theme="light">
       <p className="camps__label">{"//"} Camps</p>
 
       <div className="camps__intro">

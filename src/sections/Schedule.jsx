@@ -45,6 +45,7 @@ function Schedule() {
       ref={sectionRef}
       className="schedule"
       id="schedule"
+      data-theme="dark"
       style={{ height: `${100 + (EVENTS.length - 1) * 45}svh` }}
     >
       <div className="schedule__sticky">

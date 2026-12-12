@@ -18,7 +18,7 @@ function mapsUrl(place) {
 
 function About() {
   return (
-    <section className="about" id="about">
+    <section className="about" id="about" data-theme="light">
       <p className="about__label">{"//"} About</p>
 
       <div className="about__intro">
