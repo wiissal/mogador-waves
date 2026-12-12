@@ -10,7 +10,7 @@ import { EVENTS } from "../data/events";
 import "./Schedule.css";
 
 const EASE = [0.76, 0, 0.24, 1];
-const CARD_STEP = 125; // distance between cards, in % of a card's height
+const CARD_STEP = 150; // distance between cards, in % of a card's height
 
 const textVariants = {
   enter: (dir) => ({ y: dir > 0 ? 40 : -40, opacity: 0 }),
