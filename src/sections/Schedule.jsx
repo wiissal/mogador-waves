@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
   motion,
   AnimatePresence,
@@ -10,17 +10,12 @@ import { EVENTS } from "../data/events";
 import "./Schedule.css";
 
 const EASE = [0.76, 0, 0.24, 1];
-
-const cardVariants = {
-  enter: (dir) => ({ y: dir > 0 ? "70%" : "-70%", opacity: 0, scale: 0.9 }),
-  center: { y: 0, opacity: 1, scale: 1 },
-  exit: (dir) => ({ y: dir > 0 ? "-70%" : "70%", opacity: 0, scale: 0.9 }),
-};
+const CARD_STEP = 125; // distance between cards, in % of a card's height
 
 const textVariants = {
-  enter: (dir) => ({ y: dir > 0 ? 50 : -50, opacity: 0 }),
+  enter: (dir) => ({ y: dir > 0 ? 40 : -40, opacity: 0 }),
   center: { y: 0, opacity: 1 },
-  exit: (dir) => ({ y: dir > 0 ? -50 : 50, opacity: 0 }),
+  exit: (dir) => ({ y: dir > 0 ? -40 : 40, opacity: 0 }),
 };
 
 function Schedule() {
@@ -36,24 +31,14 @@ function Schedule() {
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
     const nextIndex = Math.min(
       EVENTS.length - 1,
-      Math.floor(progress * EVENTS.length),
+      Math.floor(progress * EVENTS.length)
     );
     setSlide((prev) =>
-      prev[0] === nextIndex ? prev : [nextIndex, nextIndex > prev[0] ? 1 : -1],
+      prev[0] === nextIndex ? prev : [nextIndex, nextIndex > prev[0] ? 1 : -1]
     );
   });
 
-  // Download all event photos in advance, so switching is instant
-  useEffect(() => {
-    EVENTS.forEach((item) => {
-      const img = new Image();
-      img.src = item.image;
-    });
-  }, []);
-  
   const event = EVENTS[index];
-  const prev = EVENTS[index - 1];
-  const next = EVENTS[index + 1];
 
   return (
     <section
@@ -63,72 +48,57 @@ function Schedule() {
       style={{ height: `${100 + (EVENTS.length - 1) * 45}svh` }}
     >
       <div className="schedule__sticky">
-        {prev && (
-          <img
-            className="schedule__peek schedule__peek--prev"
-            src={prev.image}
-            alt=""
-          />
-        )}
-        {next && (
-          <img
-            className="schedule__peek schedule__peek--next"
-            src={next.image}
-            alt=""
-          />
-        )}
+        {/* All cards in one vertical strip */}
+        {EVENTS.map((item, i) => {
+          const offset = i - index;
+          const isActive = offset === 0;
+          const isNeighbour = Math.abs(offset) === 1;
 
-        <AnimatePresence initial={false} custom={direction}>
-          <motion.img
+          return (
+            <motion.img
+              key={item.id}
+              className="schedule__card"
+              src={item.image}
+              alt={isActive ? item.alt : ""}
+              initial={false}
+              animate={{
+                y: `${offset * CARD_STEP}%`,
+                scale: isActive ? 1 : 0.94,
+                opacity: isActive ? 1 : isNeighbour ? 0.35 : 0,
+              }}
+              transition={{ duration: 0.8, ease: EASE }}
+              style={{ zIndex: isActive ? 1 : 0 }}
+            />
+          );
+        })}
+
+        <AnimatePresence mode="wait" initial={false} custom={direction}>
+          <motion.div
             key={event.id}
-            className="schedule__card"
-            src={event.image}
-            alt={event.alt}
-            custom={direction}
-            variants={cardVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{ duration: 0.9, ease: EASE }}
-          />
-        </AnimatePresence>
-
-        <AnimatePresence initial={false} custom={direction}>
-          <motion.dl
-            key={`meta-${event.id}`}
-            className="schedule__meta"
+            className="schedule__info"
             custom={direction}
             variants={textVariants}
             initial="enter"
             animate="center"
             exit="exit"
-            transition={{ duration: 0.6, ease: EASE }}
+            transition={{ duration: 0.35, ease: EASE }}
           >
-            <div>
-              <dt>Location</dt>
-              <dd>{event.location}</dd>
-            </div>
-            <div>
-              <dt>Dates</dt>
-              <dd>{event.dates}</dd>
-            </div>
-          </motion.dl>
-        </AnimatePresence>
+            <dl className="schedule__meta">
+              <div>
+                <dt>Location</dt>
+                <dd>{event.location}</dd>
+              </div>
+              <div>
+                <dt>Dates</dt>
+                <dd>{event.dates}</dd>
+              </div>
+            </dl>
 
-        <AnimatePresence initial={false} custom={direction}>
-          <motion.h2
-            key={`title-${event.id}`}
-            className="schedule__title"
-            custom={direction}
-            variants={textVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{ duration: 0.7, ease: EASE, delay: 0.05 }}
-          >
-            <span>{event.title[0]}</span>
-            <span>{event.title[1]}</span>
-          </motion.h2>
+            <h2 className="schedule__title">
+              <span>{event.title[0]}</span>
+              <span>{event.title[1]}</span>
+            </h2>
+          </motion.div>
         </AnimatePresence>
 
         <a href="#camps" className="schedule__join">

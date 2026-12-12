@@ -12,38 +12,20 @@
 }
 
 /* Main card + the two peeking cards share size and column */
-.schedule__card,
-.schedule__peek {
+.schedule__card {
   position: absolute;
   left: 32.5%;
+  top: 28%;
   width: 50%;
-  height: 43%;
+  height: 46%;
   object-fit: cover;
   border-radius: 0.5rem;
 }
-
-.schedule__card {
-  top: 39%;
-  z-index: 1;
-}
-
-.schedule__peek {
-  opacity: 0.45;
-}
-
-.schedule__peek--prev {
-  top: -20%;
-}
-
-.schedule__peek--next {
-  top: 96%;
-}
-
 /* Location / Dates */
 .schedule__meta {
   position: absolute;
   left: 10%;
-  top: 53%;
+  top: 47%;
   z-index: 2;
   display: flex;
   gap: 2.5rem;
@@ -60,7 +42,7 @@
 .schedule__title {
   position: absolute;
   left: 10%;
-  top: 63%;
+  top: 57%;
   z-index: 2;
   font-size: clamp(3rem, 8vw, 7.5rem);
   font-weight: 400;
@@ -76,7 +58,7 @@
 .schedule__join {
   position: absolute;
   left: 82%;
-  top: 40%;
+  top: 29%;
   translate: -50% -50%;
   z-index: 3;
   width: clamp(5.5rem, 9vw, 7rem);
@@ -98,7 +80,12 @@
   background-color: var(--color-white);
   color: var(--color-black);
 }
-
+.schedule__info {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
 /* Progress lines on the right */
 .schedule__progress {
   position: absolute;
