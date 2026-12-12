@@ -5,7 +5,7 @@ export const TOP_SPOTS = [
     region: "Taghazout",
     tag: "Right-hand point break · Advanced",
     season: "Oct – Mar",
-    image: "/images/spot-1.jpg",
+    image: "/images/spots/1.jpg",
     alt: "Long right-hand wave breaking along a rocky point",
   },
   {
@@ -14,7 +14,7 @@ export const TOP_SPOTS = [
     region: "Imsouane",
     tag: "Long, gentle right-hander · All levels",
     season: "Oct – Apr",
-    image: "/images/spot-2.jpg",
+    image: "/images/spots/2.jpg",
     alt: "Longboarder riding a slow, clean wave in a bay",
   },
   {
@@ -23,7 +23,7 @@ export const TOP_SPOTS = [
     region: "Dakhla",
     tag: "Flat-water kitesurf · All levels",
     season: "All year",
-    image: "/images/spot-3.jpg",
+    image: "/images/spots/3.jpg",
     alt: "Kitesurfers on a wide, calm lagoon",
   },
   {
@@ -32,7 +32,7 @@ export const TOP_SPOTS = [
     region: "Essaouira",
     tag: "Kitesurf & windsurf · Beginners",
     season: "Apr – Sep",
-    image: "/images/spot-4.jpg",
+    image: "/images/spots/4.jpg",
     alt: "Kites in the wind over a wide sandy bay",
   },
   {
@@ -41,7 +41,7 @@ export const TOP_SPOTS = [
     region: "Essaouira",
     tag: "Beach break · All levels",
     season: "Sep – Apr",
-    image: "/images/spot-5.jpg",
+    image: "/images/spots/5.jpg",
     alt: "Surfers paddling out on an open beach",
   },
   {
@@ -50,7 +50,7 @@ export const TOP_SPOTS = [
     region: "Safi",
     tag: "Heavy right-hand barrel · Experts",
     season: "Nov – Feb",
-    image: "/images/spot-6.jpg",
+    image: "/images/spots/6.jpg",
     alt: "Powerful wave forming a barrel",
   },
 ];
