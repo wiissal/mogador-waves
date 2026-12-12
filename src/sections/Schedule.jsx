@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   AnimatePresence,
@@ -34,15 +34,23 @@ function Schedule() {
   });
 
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    const next = Math.min(
+    const nextIndex = Math.min(
       EVENTS.length - 1,
-      Math.floor(progress * EVENTS.length)
+      Math.floor(progress * EVENTS.length),
     );
     setSlide((prev) =>
-      prev[0] === next ? prev : [next, next > prev[0] ? 1 : -1]
+      prev[0] === nextIndex ? prev : [nextIndex, nextIndex > prev[0] ? 1 : -1],
     );
   });
 
+  // Download all event photos in advance, so switching is instant
+  useEffect(() => {
+    EVENTS.forEach((item) => {
+      const img = new Image();
+      img.src = item.image;
+    });
+  }, []);
+  
   const event = EVENTS[index];
   const prev = EVENTS[index - 1];
   const next = EVENTS[index + 1];
@@ -52,14 +60,22 @@ function Schedule() {
       ref={sectionRef}
       className="schedule"
       id="schedule"
-      style={{ height: `${EVENTS.length * 100}svh` }}
+      style={{ height: `${100 + (EVENTS.length - 1) * 45}svh` }}
     >
       <div className="schedule__sticky">
         {prev && (
-          <img className="schedule__peek schedule__peek--prev" src={prev.image} alt="" />
+          <img
+            className="schedule__peek schedule__peek--prev"
+            src={prev.image}
+            alt=""
+          />
         )}
         {next && (
-          <img className="schedule__peek schedule__peek--next" src={next.image} alt="" />
+          <img
+            className="schedule__peek schedule__peek--next"
+            src={next.image}
+            alt=""
+          />
         )}
 
         <AnimatePresence initial={false} custom={direction}>
