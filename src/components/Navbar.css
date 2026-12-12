@@ -8,11 +8,12 @@
   display: grid;
   grid-template-columns: repeat(8, 1fr);
   align-items: center;
-  color: var(--color-white);
   font-size: 0.95rem;
   font-weight: 500;
-  mix-blend-mode: difference;
-  transition: height 0.4s ease;
+  transition:
+    height 0.4s ease,
+    background-color 0.4s ease,
+    color 0.4s ease;
 }
 
 .navbar__logo {
@@ -63,4 +64,27 @@
 }
 .navbar--compact {
   height: 5rem;
+}
+/* Text colour follows the section underneath */
+.navbar--dark {
+  color: var(--color-white);
+}
+
+.navbar--light {
+  color: var(--color-black);
+}
+
+/* After scrolling: shorter, with a frosted background */
+.navbar--compact {
+  height: 5rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.navbar--compact.navbar--dark {
+  background-color: rgba(11, 11, 11, 0.72);
+}
+
+.navbar--compact.navbar--light {
+  background-color: rgba(252, 242, 227, 0.85);
 }

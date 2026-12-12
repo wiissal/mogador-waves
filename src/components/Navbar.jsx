@@ -1,5 +1,5 @@
 import { useState } from "react";
-import  { motion, useScroll, useMotionValueEvent } from "motion/react";
+import { useScroll, useMotionValueEvent } from "motion/react";
 import { Heart, User } from "lucide-react";
 import Logo from "./Logo";
 import "./Navbar.css";
@@ -13,22 +13,26 @@ const LINKS = [
 
 function Navbar() {
   const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
   const [compact, setCompact] = useState(false);
+  const [theme, setTheme] = useState("dark");
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    const previous = scrollY.getPrevious() ?? 0;
-    const scrollingDown = latest > previous;
-
-    setHidden(scrollingDown && latest > 200);
     setCompact(latest > 50);
+
+    // Which section is under the navbar right now?
+    const section = document
+      .elementsFromPoint(window.innerWidth / 2, 40)
+      .map((el) => el.closest("section"))
+      .find(Boolean);
+
+    if (section?.dataset.theme) {
+      setTheme(section.dataset.theme);
+    }
   });
 
   return (
-      <motion.header
-      className={`navbar ${compact ? "navbar--compact" : ""}`}
-      animate={{ y: hidden ? "-100%" : "0%" }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+    <header
+      className={`navbar navbar--${theme} ${compact ? "navbar--compact" : ""}`}
     >
       <a href="#home" className="navbar__logo" aria-label="Mogador Waves home">
         <Logo mono className="navbar__logo-icon" />
@@ -50,7 +54,7 @@ function Navbar() {
           <User size={20} strokeWidth={1.5} />
         </button>
       </div>
-    </motion.header>
+    </header>
   );
 }
 
