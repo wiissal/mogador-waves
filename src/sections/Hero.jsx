@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useSpring } from "motion/react";
 import { ArrowDown } from "lucide-react";
+import HeroLetters from "../components/HeroLetters";
 import "./Hero.css";
 
 const SPRING = { stiffness: 110, damping: 16, mass: 0.7 };
@@ -45,6 +46,8 @@ function Hero({ startTime = 0 }) {
       />
 
       <div className="hero__grid" aria-hidden="true" />
+      <div className="hero__grid" aria-hidden="true" />
+      <HeroLetters />
 
       <a href="#about" className="hero__down" aria-label="Scroll to About">
         <ArrowDown size={26} strokeWidth={1.25} />
