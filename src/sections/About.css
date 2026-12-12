@@ -84,3 +84,18 @@
   line-height: 1.5;
   color: rgba(11, 11, 11, 0.7);
 }
+.about__spot-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 1rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid currentColor;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: gap 0.3s ease;
+}
+
+.about__spot-link:hover {
+  gap: 0.5rem;
+}
