@@ -12,6 +12,7 @@
   font-size: 0.95rem;
   font-weight: 500;
   mix-blend-mode: difference;
+  transition: height 0.4s ease;
 }
 
 .navbar__logo {
@@ -59,4 +60,7 @@
   justify-self: center;
   display: flex;
   gap: 0.75rem;
+}
+.navbar--compact {
+  height: 5rem;
 }

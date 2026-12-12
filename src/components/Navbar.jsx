@@ -1,3 +1,5 @@
+import { useState } from "react";
+import  { motion, useScroll, useMotionValueEvent } from "motion/react";
 import { Heart, User } from "lucide-react";
 import Logo from "./Logo";
 import "./Navbar.css";
@@ -10,8 +12,24 @@ const LINKS = [
 ];
 
 function Navbar() {
+  const { scrollY } = useScroll();
+  const [hidden, setHidden] = useState(false);
+  const [compact, setCompact] = useState(false);
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = scrollY.getPrevious() ?? 0;
+    const scrollingDown = latest > previous;
+
+    setHidden(scrollingDown && latest > 200);
+    setCompact(latest > 50);
+  });
+
   return (
-    <header className="navbar">
+      <motion.header
+      className={`navbar ${compact ? "navbar--compact" : ""}`}
+      animate={{ y: hidden ? "-100%" : "0%" }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+    >
       <a href="#home" className="navbar__logo" aria-label="Mogador Waves home">
         <Logo mono className="navbar__logo-icon" />
       </a>
@@ -32,7 +50,7 @@ function Navbar() {
           <User size={20} strokeWidth={1.5} />
         </button>
       </div>
-    </header>
+    </motion.header>
   );
 }
 
