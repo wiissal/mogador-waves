@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useScroll, useMotionValueEvent } from "motion/react";
-import { Heart, User } from "lucide-react";
+import { Heart } from "lucide-react";
 import Logo from "./Logo";
 import "./Navbar.css";
 
@@ -50,9 +50,7 @@ function Navbar() {
         <button type="button" aria-label="Favourites">
           <Heart size={20} strokeWidth={1.5} />
         </button>
-        <button type="button" aria-label="Account">
-          <User size={20} strokeWidth={1.5} />
-        </button>
+        
       </div>
     </header>
   );
