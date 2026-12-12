@@ -8,31 +8,28 @@ import Schedule from "./sections/Schedule";
 function App() {
   const [revealOrigin, setRevealOrigin] = useState(null);
   const [videoTime, setVideoTime] = useState(null);
-  function handleRevealComplete(time) {
-    setVideoTime(time);
-  }
+  const [heroReady, setHeroReady] = useState(false);
 
-  //after the reveal : show the real website
-  if (videoTime !== null) {
-    return (
-      <>
-        <main>
-          <Navbar />
-          <Hero startTime={videoTime} />
-          <Schedule />
-        </main>
-      </>
-    );
-  }
-  //before: the intro screen
+  const showSite = videoTime !== null;
+
   return (
-    <main>
-      <Intro onPlay={setRevealOrigin} />
-      {revealOrigin && (
-        <VideoReveal origin={revealOrigin} onComplete={handleRevealComplete} />
+    <>
+      {showSite && <Navbar />}
+
+      <main>
+        {!showSite && <Intro onPlay={setRevealOrigin} />}
+        {showSite && (
+          <>
+            <Hero startTime={videoTime} onVideoReady={() => setHeroReady(true)} />
+            <Schedule />
+          </>
+        )}
+      </main>
+
+      {revealOrigin && !heroReady && (
+        <VideoReveal origin={revealOrigin} onComplete={setVideoTime} />
       )}
-    </main>
+    </>
   );
 }
-
 export default App;
