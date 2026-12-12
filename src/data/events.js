@@ -1,0 +1,42 @@
+export const EVENTS = [
+  {
+    id: "kitesurf-bay-camp",
+    title: ["Kitesurf", "Bay Camp"],
+    location: "Essaouira Bay",
+    dates: "12.04–27.04",
+    image: "/images/event-1.jpg",
+    alt: "Kitesurfer riding the waves in Essaouira Bay",
+  },
+  {
+    id: "youth-surf-week",
+    title: ["Youth", "Surf Week"],
+    location: "Sidi Kaouki",
+    dates: "03.05–10.05",
+    image: "/images/event-2.jpg",
+    alt: "Young surfers learning on the beach",
+  },
+  {
+    id: "wind-riders-weekend",
+    title: ["Wind Riders", "Weekend"],
+    location: "Moulay Bouzerktoun",
+    dates: "15.05–17.05",
+    image: "/images/event-3.jpg",
+    alt: "Surfers walking along the shore with their boards",
+  },
+    {
+    id: "sunset-longboard-sessions",
+    title: ["Longboard", "Sunset Sessions"],
+    location: "Essaouira Beach",
+    dates: "29.05–31.05",
+    image: "/images/event-4.jpg",
+    alt: "Longboard surfer riding a small wave at sunset",
+  },
+  {
+    id: "womens-surf-retreat",
+    title: ["Women's Surf", "Retreat"],
+    location: "Tafedna Bay",
+    dates: "12.06–19.06",
+    image: "/images/event-5.jpg",
+    alt: "Women surfers paddling out together",
+  },
+];

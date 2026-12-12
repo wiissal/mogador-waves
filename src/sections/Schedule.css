@@ -1,0 +1,125 @@
+.schedule {
+  position: relative;
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.schedule__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Main card + the two peeking cards share size and column */
+.schedule__card {
+  position: absolute;
+  left: 28%;
+  top: 24%;
+  width: 58%;
+  height: 52%;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+/* Location / Dates */
+.schedule__meta {
+  position: absolute;
+  left: 10%;
+  top: 47%;
+  z-index: 2;
+  display: flex;
+  gap: 2.5rem;
+  font-size: 0.95rem;
+}
+
+.schedule__meta dt {
+  margin-bottom: 0.35rem;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Big title, overlapping the photo */
+.schedule__title {
+  position: absolute;
+  left: 10%;
+  top: 57%;
+  z-index: 2;
+  font-size: clamp(3rem, 8vw, 7.5rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.schedule__title span {
+  display: block;
+}
+
+/* Join the group: black circle with a white ring */
+.schedule__join {
+  position: absolute;
+  left: 82%;
+  top: 29%;
+  translate: -50% -50%;
+  z-index: 3;
+  width: clamp(5.5rem, 9vw, 7rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border: 1.5px solid var(--color-white);
+  border-radius: 50%;
+  background-color: var(--color-black);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.schedule__join:hover {
+  background-color: var(--color-white);
+  color: var(--color-black);
+}
+.schedule__info {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+/* Progress lines on the right */
+.schedule__progress {
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  list-style: none;
+}
+
+.schedule__progress li {
+  width: 1.25rem;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.5);
+  transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+.schedule__progress li.is-active {
+  width: 3.75rem;
+  background-color: var(--color-white);
+}
+
+/* Footer: clock and location, like the intro */
+.schedule__footer {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 2rem;
+  right: 2rem;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
