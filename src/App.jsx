@@ -3,6 +3,7 @@ import Intro from "./sections/Intro";
 import Hero from "./sections/Hero";
 import VideoReveal from "./components/VideoReveal";
 import Navbar from "./components/Navbar";
+import Schedule from "./sections/Schedule";
 
 function App() {
   const [revealOrigin, setRevealOrigin] = useState(null);
@@ -18,6 +19,7 @@ function App() {
         <main>
           <Navbar />
           <Hero startTime={videoTime} />
+          <Schedule />
         </main>
       </>
     );
