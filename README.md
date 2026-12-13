@@ -2,7 +2,7 @@
 
 A surf and kite website for **Essaouira (Mogador), Morocco**: events, spots and places to stay, with cinematic scroll animations.
 
-**Live demo:** _coming soon_
+**Live demo:** https://mogador-waves.vercel.app/
 
 ![Mogador Waves demo](docs/demo.gif)
 
