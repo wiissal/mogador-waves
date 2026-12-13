@@ -1,9 +1,11 @@
 .footer {
-   min-height: 100svh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 7rem 0 1.5rem;     
+  padding: 7rem 0 1.5rem;
+  background-color: var(--color-black);
+  color: var(--color-white);
 }
 
 .footer__beyond {

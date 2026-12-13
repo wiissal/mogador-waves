@@ -64,7 +64,7 @@ function Footer() {
         </span>
         <span>Photos from Pexels and Unsplash</span>
         <span>
-          © {YEAR} Mogador Waves · Demo project by Wissal
+          © {YEAR} Mogador Waves 
         </span>
       </div>
     </footer>
