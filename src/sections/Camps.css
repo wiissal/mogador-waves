@@ -116,3 +116,35 @@
 .camps__book:hover {
   gap: 0.6rem;
 }
+@media (max-width: 768px) {
+  .camps {
+    min-height: auto;
+    padding: 7rem 1.25rem 4rem;
+  }
+
+  .camps__intro {
+    grid-template-columns: 1fr;
+    row-gap: 1rem;
+  }
+
+  .camps__title,
+  .camps__text {
+    grid-column: 1 / -1;
+  }
+
+  .camps__title {
+    font-size: clamp(2.25rem, 10vw, 3rem);
+  }
+
+  /* One camp per row */
+  .camps__list {
+    grid-template-columns: 1fr;
+    row-gap: 2.5rem;
+  }
+
+  /* Price under the name instead of beside it */
+  .camps__card-top {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+}
