@@ -6,6 +6,13 @@
   color: var(--color-white);
 }
 
+/* While the circle grows, the hero floats above the intro */
+.hero--revealing {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
 .hero__video {
   position: absolute;
   inset: 0;
@@ -14,6 +21,7 @@
   object-fit: cover;
   filter: sepia(0.35) saturate(0.85) brightness(1.05);
 }
+
 .hero__grid {
   position: absolute;
   inset: 0;
@@ -30,6 +38,7 @@
     opacity: 0;
   }
 }
+
 /* Shared fade-in for everything placed on the grid */
 .hero__down,
 .hero__tagline,
@@ -40,6 +49,7 @@
 
 /* Down arrow: centre of column 1, row 2 */
 .hero__down {
+  z-index: 2;
   left: calc(100% / 8 * 1.5);
   top: calc(100% / 5 * 2.5);
   translate: -50% -50%;
@@ -77,6 +87,7 @@
 
 /* "Get started" ring: on the line between columns 5 and 6 */
 .hero__cta-wrap {
+  z-index: 1;
   left: calc(100% / 8 * 6);
   top: calc(100% / 5 * 2.6);
   translate: -50% -50%;
@@ -95,16 +106,54 @@
   font-weight: 500;
   text-align: center;
 }
-.hero__cta-wrap {
-  z-index: 1;
-}
 
-.hero__down {
-  z-index: 2;
-}
-/* While the circle grows, the hero floats above the intro */
-.hero--revealing {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
+/* ===== Mobile ===== */
+@media (max-width: 768px) {
+  /* 4 wider columns instead of 8 thin ones */
+  .hero__grid {
+    background-size: calc(100% / 4) calc(100% / 5);
+  }
+
+  .hero__tagline {
+    max-width: 8.5em;
+    font-size: 0.85rem;
+  }
+
+  /* Top tagline: right side, under the navbar */
+  .hero__tagline--top {
+    left: auto;
+    right: 1.25rem;
+    top: calc(100% / 5 + 1rem);
+    text-align: right;
+  }
+
+  /* Bottom tagline: bottom-left corner */
+  .hero__tagline--bottom {
+    left: 1.25rem;
+    top: auto;
+    bottom: 1.75rem;
+  }
+
+  /* Get started ring: right side, middle of the screen */
+  .hero__cta-wrap {
+    left: auto;
+    right: 1.25rem;
+    top: 52%;
+    translate: 0 -50%;
+    width: 5.5rem;
+  }
+
+  .hero__cta {
+    font-size: 0.75rem;
+  }
+
+  /* Down arrow: bottom-right corner */
+  .hero__down {
+    left: auto;
+    right: 1.25rem;
+    top: auto;
+    bottom: 1.5rem;
+    translate: none;
+    width: 3.5rem;
+  }
 }
