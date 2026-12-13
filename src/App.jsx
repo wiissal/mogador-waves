@@ -6,17 +6,19 @@ import Navbar from "./components/Navbar";
 import Schedule from "./sections/Schedule";
 import About from "./sections/About";
 import Camps from "./sections/Camps";
+import SpotsOverlay from "./components/SpotsOverlay";
 
 function App() {
   const [revealOrigin, setRevealOrigin] = useState(null);
   const [videoTime, setVideoTime] = useState(null);
   const [heroReady, setHeroReady] = useState(false);
+  const [spotsOpen, setSpotsOpen] = useState(false);
 
   const showSite = videoTime !== null;
 
   return (
     <>
-      {showSite && <Navbar />}
+      {showSite && <Navbar onOpenSpots={() => setSpotsOpen(true)} />}
 
       <main>
         {!showSite && <Intro onPlay={setRevealOrigin} />}
@@ -33,6 +35,7 @@ function App() {
       {revealOrigin && !heroReady && (
         <VideoReveal origin={revealOrigin} onComplete={setVideoTime} />
       )}
+      <SpotsOverlay open={spotsOpen} onClose={() => setSpotsOpen(false)} />
     </>
   );
 }

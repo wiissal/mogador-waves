@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { SPOTS } from "../data/spots";
 import { ArrowUpRight } from "lucide-react";
+import { mapsUrl } from "../utils/maps";
 import "./About.css";
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -10,11 +11,6 @@ const fadeUp = {
   visible: { opacity: 1, y: 0 },
 };
 
-function mapsUrl(place) {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `${place}, Morocco`,
-  )}`;
-}
 
 function About() {
   return (
