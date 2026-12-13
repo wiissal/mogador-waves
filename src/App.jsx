@@ -15,7 +15,11 @@ function App() {
   const [spotsOpen, setSpotsOpen] = useState(false);
 
   const showSite = videoTime !== null;
-
+function handleRevealComplete(time) {
+  setVideoTime(time);
+  // Safety net: never keep the reveal on screen longer than 1.5s
+  setTimeout(() => setHeroReady(true), 1500);
+}
   return (
     <>
       {showSite && <Navbar onOpenSpots={() => setSpotsOpen(true)} />}
@@ -33,7 +37,7 @@ function App() {
       </main>
 
       {revealOrigin && !heroReady && (
-        <VideoReveal origin={revealOrigin} onComplete={setVideoTime} />
+        <VideoReveal origin={revealOrigin} onComplete={handleRevealComplete} />
       )}
       <SpotsOverlay open={spotsOpen} onClose={() => setSpotsOpen(false)} />
     </>
