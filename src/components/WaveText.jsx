@@ -33,7 +33,7 @@ function WaveText({ lines, duration = 3, className = "" }) {
     });
 
     return () => controls.stop();
-  }, [duration]);
+  }, [duration, reduceMotion]);
 
   return (
     <motion.h1
