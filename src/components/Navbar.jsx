@@ -1,15 +1,11 @@
 import { useState } from "react";
 import { useScroll, useMotionValueEvent } from "motion/react";
 import { Heart } from "lucide-react";
+import { NAV_LINKS } from "../data/navLinks";
 import Logo from "./Logo";
 import "./Navbar.css";
 
-const LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Schedule", href: "#schedule" },
-  { label: "Camps", href: "#camps" },
-];
+
 
 function Navbar({ onOpenSpots }) {
   const { scrollY } = useScroll();
@@ -22,7 +18,7 @@ function Navbar({ onOpenSpots }) {
     // Which section is under the navbar right now?
     const section = document
       .elementsFromPoint(window.innerWidth / 2, 40)
-      .map((el) => el.closest("section"))
+      .map((el) => el.closest("[data-theme]"))
       .find(Boolean);
 
     if (section?.dataset.theme) {
@@ -39,7 +35,7 @@ function Navbar({ onOpenSpots }) {
       </a>
 
       <nav className="navbar__links" aria-label="Main">
-        {LINKS.map((link) => (
+        {NAV_LINKS.map((link) => (
           <a key={link.href} href={link.href} className="navbar__link">
             {link.label}
           </a>
