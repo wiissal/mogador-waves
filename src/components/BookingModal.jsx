@@ -1,32 +1,52 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
-import { X } from "lucide-react";
+import { X, CalendarDays } from "lucide-react";
+import { DayPicker } from "@daypicker/react";
+import "@daypicker/react/style.css";
 import "./BookingModal.css";
 
-const TODAY = new Date().toISOString().split("T")[0];
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function formatDate(date) {
+  return date.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+}
 
 function BookingForm({ camp, onClose }) {
   // "idle" | "sending" | "success"
   const [status, setStatus] = useState("idle");
   const [dateError, setDateError] = useState("");
+  const [range, setRange] = useState();
+  const [calendarOpen, setCalendarOpen] = useState(false);
+
+  const hasRange = range?.from && range?.to;
+  const nights = hasRange ? Math.round((range.to - range.from) / DAY_MS) : 0;
+
+  function handleSelect(newRange) {
+    setRange(newRange);
+    setDateError("");
+    // Close the calendar once both dates are picked
+    if (newRange?.from && newRange?.to) setCalendarOpen(false);
+  }
 
   async function handleSubmit(e) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
 
-    // Dates are "YYYY-MM-DD" strings, so comparing them as text works
-    if (data.get("checkOut") <= data.get("checkIn")) {
-      setDateError("Check-out must be after check-in.");
+    if (!hasRange) {
+      setDateError("Please choose your check-in and check-out dates.");
+      setCalendarOpen(true);
       return;
     }
-    setDateError("");
     setStatus("sending");
 
     // Demo mode: simulate the request instead of sending real data
     await new Promise((resolve) => setTimeout(resolve, 900));
     setStatus("success");
   }
+
+  const datesLabel = hasRange
+    ? `${formatDate(range.from)} → ${formatDate(range.to)} · ${nights} night${nights > 1 ? "s" : ""}`
+    : "Select your dates";
 
   if (status === "success") {
     return (
@@ -35,7 +55,8 @@ function BookingForm({ camp, onClose }) {
           Request sent
         </h2>
         <p className="booking__text">
-          Thanks! Your request for {camp.name} looks good.
+          Thanks! Your request for {camp.name} ({formatDate(range.from)} →{" "}
+          {formatDate(range.to)}) looks good.
         </p>
         <p className="booking__note">
           This is a demo site, so no booking was actually sent.
@@ -68,14 +89,20 @@ function BookingForm({ camp, onClose }) {
       </label>
 
       <div className="booking__row">
-        <label className="booking__field">
-          Check-in
-          <input name="checkIn" type="date" min={TODAY} required />
-        </label>
-        <label className="booking__field">
-          Check-out
-          <input name="checkOut" type="date" min={TODAY} required />
-        </label>
+        <div className="booking__field">
+          <span id="dates-label">Dates</span>
+          <button
+            type="button"
+            className="booking__dates"
+            aria-labelledby="dates-label"
+            aria-expanded={calendarOpen}
+            onClick={() => setCalendarOpen((open) => !open)}
+          >
+            <span>{datesLabel}</span>
+            <CalendarDays size={18} strokeWidth={1.5} />
+          </button>
+        </div>
+
         <label className="booking__field">
           Guests
           <select name="guests" defaultValue="1">
@@ -87,6 +114,28 @@ function BookingForm({ camp, onClose }) {
           </select>
         </label>
       </div>
+
+      <AnimatePresence initial={false}>
+        {calendarOpen && (
+          <motion.div
+            className="booking__calendar"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25 }}
+          >
+            <DayPicker
+              mode="range"
+              min={1}
+              selected={range}
+              onSelect={handleSelect}
+              disabled={{ before: new Date() }}
+              weekStartsOn={1}
+              animate
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <label className="booking__field">
         Message (optional)

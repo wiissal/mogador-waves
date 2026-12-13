@@ -107,7 +107,7 @@
 
 .booking__row {
   display: grid;
-  grid-template-columns: 1fr 1fr 0.6fr;
+  grid-template-columns: 1fr 0.35fr;
   gap: 1rem;
 }
 
@@ -134,4 +134,68 @@
 .booking__submit:disabled {
   opacity: 0.6;
   cursor: wait;
+}/* Dates button, styled like the other fields */
+.booking__dates {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(11, 11, 11, 0.3);
+  font-size: 1rem;
+  color: var(--color-black);
+  text-align: left;
+  transition: border-color 0.3s ease;
+}
+
+.booking__dates:hover,
+.booking__dates:focus-visible,
+.booking__dates[aria-expanded="true"] {
+  outline: none;
+  border-bottom-color: var(--color-ocean);
+}
+
+/* Calendar card */
+.booking__calendar {
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem;
+  border: 1px solid rgba(11, 11, 11, 0.12);
+  border-radius: 0.75rem;
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+
+/* DayPicker theme: black selection, Essaouira blue for the range and today */
+.booking .rdp-root {
+  --rdp-accent-color: var(--color-black);
+  --rdp-accent-background-color: rgba(31, 78, 121, 0.12);
+  --rdp-range_middle-background-color: rgba(31, 78, 121, 0.12);
+  --rdp-range_middle-color: var(--color-black);
+  --rdp-range_start-color: var(--color-white);
+  --rdp-range_end-color: var(--color-white);
+  --rdp-today-color: var(--color-ocean);
+  --rdp-day-width: 2.1rem;
+  --rdp-day-height: 2.1rem;
+  --rdp-day_button-width: 1.95rem;
+  --rdp-day_button-height: 1.95rem;
+  --rdp-day_button-border-radius: 999px;
+  --rdp-nav-height: 2.25rem;
+  --rdp-nav_button-width: 2rem;
+  --rdp-nav_button-height: 2rem;
+  --rdp-outside-opacity: 0.35;
+  --rdp-weekday-opacity: 0.5;
+  --rdp-weekday-padding: 0.25rem 0;
+  font-family: inherit;
+  font-size: 0.8rem;
+}
+
+.booking .rdp-caption_label {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.booking .rdp-chevron {
+  width: 1rem;
+  height: 1rem;
 }
