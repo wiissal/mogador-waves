@@ -117,3 +117,22 @@
 .spots-overlay__link:hover {
   gap: 0.5rem;
 }
+@media (max-width: 768px) {
+  .spots-overlay {
+    padding: 1.25rem 1.25rem 3rem;
+  }
+
+  .spots-overlay__header {
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .spots-overlay__title {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+  }
+
+  .spots-overlay__list {
+    grid-template-columns: 1fr;
+    row-gap: 2.25rem;
+  }
+}
