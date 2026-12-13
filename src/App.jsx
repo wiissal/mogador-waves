@@ -1,42 +1,46 @@
 import { useState } from "react";
 import Intro from "./sections/Intro";
 import Hero from "./sections/Hero";
-import VideoReveal from "./components/VideoReveal";
-import Navbar from "./components/Navbar";
-import Schedule from "./sections/Schedule";
 import About from "./sections/About";
+import Schedule from "./sections/Schedule";
 import Camps from "./sections/Camps";
+import Navbar from "./components/Navbar";
 import SpotsOverlay from "./components/SpotsOverlay";
 
 function App() {
-  const [revealOrigin, setRevealOrigin] = useState(null);
-  const [videoTime, setVideoTime] = useState(null);
-  const [heroReady, setHeroReady] = useState(false);
+  // null = still on the intro; object = the circle the user clicked
+  const [reveal, setReveal] = useState(null);
+  const [revealDone, setRevealDone] = useState(false);
   const [spotsOpen, setSpotsOpen] = useState(false);
-
-  const showSite = videoTime !== null;
 
   return (
     <>
-      {showSite && <Navbar onOpenSpots={() => setSpotsOpen(true)} />}
+      {revealDone && <Navbar onOpenSpots={() => setSpotsOpen(true)} />}
 
       <main>
-        {!showSite && <Intro onPlay={setRevealOrigin} />}
-        {showSite && (
+        {!revealDone && <Intro onPlay={setReveal} />}
+
+        {reveal && (
           <>
-            <Hero startTime={videoTime} onVideoReady={() => setHeroReady(true)} />
-              <About />
-            <Schedule />
-            <Camps />
+            <Hero
+              reveal={reveal}
+              revealing={!revealDone}
+              onRevealDone={() => setRevealDone(true)}
+            />
+            {revealDone && (
+              <>
+                <About />
+                <Schedule />
+                <Camps />
+              </>
+            )}
           </>
         )}
       </main>
 
-      {revealOrigin && !heroReady && (
-        <VideoReveal origin={revealOrigin} onComplete={setVideoTime} />
-      )}
       <SpotsOverlay open={spotsOpen} onClose={() => setSpotsOpen(false)} />
     </>
   );
 }
+
 export default App;

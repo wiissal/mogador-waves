@@ -6,10 +6,15 @@ import "./Hero.css";
 
 const SPRING = { stiffness: 110, damping: 16, mass: 0.7 };
 
-function Hero({ startTime = 0, onVideoReady }) {
+// Big enough to cover any screen, even if the window is resized later
+const FULL_RADIUS = Math.hypot(window.screen.width, window.screen.height) * 1.2;
+
+function Hero({  reveal, revealing, onRevealDone  }) {
   const ctaWrapRef = useRef(null);
   const ctaX = useSpring(0, SPRING);
   const ctaY = useSpring(0, SPRING);
+    const { x, y, radius, startTime } = reveal;
+
 
   function handleMouseMove(e) {
     // Resting point = centre of the wrapper (it never moves)
@@ -27,10 +32,14 @@ function Hero({ startTime = 0, onVideoReady }) {
   }
 
   return (
-    <section
-      className="hero"
+     <motion.section
+      className={`hero ${revealing ? "hero--revealing" : ""}`}
       id="home"
       data-theme="dark"
+      initial={{ clipPath: `circle(${radius}px at ${x}px ${y}px)` }}
+      animate={{ clipPath: `circle(${FULL_RADIUS}px at ${x}px ${y}px)` }}
+      transition={{ duration: 1.3, ease: [0.76, 0, 0.24, 1] }}
+      onAnimationComplete={onRevealDone}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
@@ -44,10 +53,9 @@ function Hero({ startTime = 0, onVideoReady }) {
         onLoadedMetadata={(e) => {
           e.currentTarget.currentTime = startTime;
         }}
-        onSeeked= {()=> onVideoReady?.()}
+       
       />
 
-      <div className="hero__grid" aria-hidden="true" />
       <div className="hero__grid" aria-hidden="true" />
       <HeroLetters />
 
@@ -73,7 +81,7 @@ function Hero({ startTime = 0, onVideoReady }) {
           Get started
         </motion.a>
       </div>
-    </section>
+    </motion.section>
   );
 }
 

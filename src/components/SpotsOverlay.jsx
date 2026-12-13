@@ -31,14 +31,16 @@ function SpotsOverlay({ open, onClose }) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="spots-title"
-          initial={{ clipPath: "inset(0 0 0 100%)" }}
-          animate={{ clipPath: "inset(0 0 0 0%)" }}
-          exit={{ clipPath: "inset(0 0 0 100%)" }}
-          transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+          initial={{ x: "100%" }}
+          animate={{ x: 0 }}
+          exit={{ x: "100%" }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <header className="spots-overlay__header">
             <div>
-              <p className="spots-overlay__label">{"//"} Riders&apos; favourites</p>
+              <p className="spots-overlay__label">
+                {"//"} Riders&apos; favourites
+              </p>
               <h2 id="spots-title" className="spots-overlay__title">
                 Top surf spots in Morocco
               </h2>
@@ -57,13 +59,19 @@ function SpotsOverlay({ open, onClose }) {
             {TOP_SPOTS.map((spot, i) => (
               <li key={spot.id} className="spots-overlay__card">
                 <div className="spots-overlay__image-wrap">
-                  <img className="spots-overlay__image" src={spot.image} alt={spot.alt} />
+                  <img
+                    className="spots-overlay__image"
+                    src={spot.image}
+                    alt={spot.alt}
+                  />
                   <span className="spots-overlay__rank">0{i + 1}</span>
                 </div>
                 <h3 className="spots-overlay__name">{spot.name}</h3>
                 <p className="spots-overlay__region">{spot.region}</p>
                 <p className="spots-overlay__tag">{spot.tag}</p>
-                <p className="spots-overlay__season">Best season: {spot.season}</p>
+                <p className="spots-overlay__season">
+                  Best season: {spot.season}
+                </p>
                 <a
                   className="spots-overlay__link"
                   href={mapsUrl(`${spot.name}, ${spot.region}`)}

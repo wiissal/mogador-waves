@@ -33,7 +33,7 @@ export const TOP_SPOTS = [
     tag: "Kitesurf & windsurf · Beginners",
     season: "Apr – Sep",
     image: "/images/spots/4.jpg",
-    alt: "Kites in the wind over a wide sandy bay",
+    alt: "Essaouira's old sea ramparts with cannons, next to the fishing port",
   },
   {
     id: "sidi-kaouki",
@@ -42,7 +42,7 @@ export const TOP_SPOTS = [
     tag: "Beach break · All levels",
     season: "Sep – Apr",
     image: "/images/spots/5.jpg",
-    alt: "Surfers paddling out on an open beach",
+    alt: "Wide sandy beach with rolling waves, seen from the top of the stairs",
   },
   {
     id: "safi",
@@ -51,6 +51,6 @@ export const TOP_SPOTS = [
     tag: "Heavy right-hand barrel · Experts",
     season: "Nov – Feb",
     image: "/images/spots/6.jpg",
-    alt: "Powerful wave forming a barrel",
+    alt: "Small waves washing onto a sandy beach, with a town on the horizon",
   },
 ];
