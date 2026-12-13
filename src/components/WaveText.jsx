@@ -1,20 +1,25 @@
 import { useEffect, useRef } from "react";
-import { motion, animate } from "motion/react";
+import { motion, animate, useReducedMotion } from "motion/react";
 import "./WaveText.css";
 
+
+
 function WaveText({ lines, duration = 3, className = "" }) {
+  const reduceMotion = useReducedMotion();
   const lettersRef = useRef([]);
 
   // Where each line starts in the full list of letters
   const lineStarts = lines.map((_, i) => lines.slice(0, i).join("").length);
 
   useEffect(() => {
+    // No wave for people who turned off animations
+    if (reduceMotion) return;
     const controls = animate(0, 1, {
       duration,
       ease: "linear",
       onUpdate: (progress) => {
         const strength = Math.pow(1 - progress, 2); // wave calms down
-        const phase = progress * Math.PI * 4;       // wave keeps travelling
+        const phase = progress * Math.PI * 4; // wave keeps travelling
 
         lettersRef.current.forEach((letter, i) => {
           if (!letter) return;

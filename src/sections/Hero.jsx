@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { motion, useSpring } from "motion/react";
+import { motion, useSpring, useReducedMotion } from "motion/react";
 import { ArrowDown } from "lucide-react";
 import HeroLetters from "../components/HeroLetters";
 import "./Hero.css";
@@ -10,6 +10,7 @@ const SPRING = { stiffness: 110, damping: 16, mass: 0.7 };
 const FULL_RADIUS = Math.hypot(window.screen.width, window.screen.height) * 1.2;
 
 function Hero({  reveal, revealing, onRevealDone  }) {
+  const reduceMotion = useReducedMotion();
   const ctaWrapRef = useRef(null);
   const ctaX = useSpring(0, SPRING);
   const ctaY = useSpring(0, SPRING);
@@ -17,6 +18,8 @@ function Hero({  reveal, revealing, onRevealDone  }) {
 
 
   function handleMouseMove(e) {
+      if (reduceMotion) return; // the ring stays in place
+
     // Resting point = centre of the wrapper (it never moves)
     const rest = ctaWrapRef.current.getBoundingClientRect();
     const restX = rest.left + rest.width / 2;
