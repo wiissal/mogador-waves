@@ -5,7 +5,7 @@ export const CAMPS = [
     location: "Essaouira Medina",
     price: "from 450 MAD / night",
     features: ["Rooftop terrace", "Board storage", "Breakfast included"],
-    image: "/images/camp-1.jpg",
+    image: "/images/camps/1.jpg",
     alt: "Rooftop terrace of a riad looking over the sea",
   },
   {
@@ -14,7 +14,7 @@ export const CAMPS = [
     location: "Sidi Kaouki",
     price: "from 300 MAD / night",
     features: ["Steps from the waves", "Daily surf lessons", "Shared kitchen"],
-    image: "/images/camp-2.jpg",
+    image: "/images/camps/2.jpg",
     alt: "Simple beach camp facing the ocean",
   },
   {
@@ -23,7 +23,7 @@ export const CAMPS = [
     location: "Moulay Bouzerktoun",
     price: "from 600 MAD / night",
     features: ["Kite gear rental", "Sunset yoga deck", "Airport pickup"],
-    image: "/images/camp-3.jpg",
+    image: "/images/camps/3.jpg",
     alt: "Lodge with a wooden deck overlooking the bay",
   },
     {
@@ -32,7 +32,7 @@ export const CAMPS = [
     location: "Tafedna Bay",
     price: "from 350 MAD / night",
     features: ["Wooden cabins", "Surf guiding", "Fishing village calm"],
-    image: "/images/camp-4.jpg",
+    image: "/images/camps/4.jpg",
     alt: "Small wooden cabins near a quiet bay",
   },
   {
@@ -41,7 +41,7 @@ export const CAMPS = [
     location: "Essaouira Medina",
     price: "from 520 MAD / night",
     features: ["Traditional riad", "Hammam", "Walk to the bay"],
-    image: "/images/camp-5.jpg",
+    image: "/images/camps/5.jpg",
     alt: "Courtyard of a traditional riad with plants",
   },
   {
@@ -50,7 +50,7 @@ export const CAMPS = [
     location: "Ghazoua",
     price: "from 380 MAD / night",
     features: ["Organic breakfast", "Horse rides to the beach", "Countryside quiet"],
-    image: "/images/camp-6.jpg",
+    image: "/images/camps/6.jpg",
     alt: "Farmhouse surrounded by argan trees",
   },
 ];
