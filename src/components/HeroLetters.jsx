@@ -11,6 +11,7 @@ import "./HeroLetters.css";
 
 const ROWS = 5;
 const CLIP_ROWS = [1, 2, 3, 4];
+const NARROW_BOOST = 1.4;
 
 function HeroLetters() {
   const svgRef = useRef(null);
@@ -62,7 +63,10 @@ function HeroLetters() {
                   className="hero-letters__letter"
                   x={slot.x * scaleX}
                   y={slot.y * scaleY}
-                  style={{ fontSize: FONT_SIZE * scaleY }}
+                  style={{
+                    fontSize:
+                      FONT_SIZE * Math.min(scaleY, scaleX * NARROW_BOOST),
+                  }}
                 >
                   {HERO_WORD[i]}
                 </text>
