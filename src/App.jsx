@@ -6,6 +6,7 @@ import Schedule from "./sections/Schedule";
 import Camps from "./sections/Camps";
 import Navbar from "./components/Navbar";
 import SpotsOverlay from "./components/SpotsOverlay";
+import Footer from "./components/Footer";
 
 function App() {
   // null = still on the intro; object = the circle the user clicked
@@ -37,7 +38,7 @@ function App() {
           </>
         )}
       </main>
-
+      {revealDone && <Footer />}
       <SpotsOverlay open={spotsOpen} onClose={() => setSpotsOpen(false)} />
     </>
   );
