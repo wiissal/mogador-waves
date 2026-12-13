@@ -1,16 +1,15 @@
 import { useState } from "react";
+import { Heart, Menu, X } from "lucide-react";
 import { useScroll, useMotionValueEvent } from "motion/react";
-import { Heart } from "lucide-react";
 import { NAV_LINKS } from "../data/navLinks";
 import Logo from "./Logo";
 import "./Navbar.css";
-
-
 
 function Navbar({ onOpenSpots }) {
   const { scrollY } = useScroll();
   const [compact, setCompact] = useState(false);
   const [theme, setTheme] = useState("dark");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setCompact(latest > 50);
@@ -43,12 +42,44 @@ function Navbar({ onOpenSpots }) {
       </nav>
 
       <div className="navbar__icons">
-        <button type="button" aria-label="Riders' favourite spots"
-        onClick={onOpenSpots}>
+        <button
+          type="button"
+          aria-label="Riders' favourite spots"
+          onClick={onOpenSpots}
+        >
           <Heart size={20} strokeWidth={1.5} />
         </button>
-        
+
+        <button
+          type="button"
+          className="navbar__menu-button"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? (
+            <X size={22} strokeWidth={1.5} />
+          ) : (
+            <Menu size={22} strokeWidth={1.5} />
+          )}
+        </button>
       </div>
+
+      {menuOpen && (
+        <nav id="mobile-menu" className="navbar__mobile" aria-label="Mobile">
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="navbar__mobile-link"
+              onClick={() => setMenuOpen(false)}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      )}
     </header>
   );
 }

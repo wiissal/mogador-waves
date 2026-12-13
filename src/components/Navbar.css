@@ -88,3 +88,72 @@
 .navbar--compact.navbar--light {
   background-color: rgba(252, 242, 227, 0.85);
 }
+/* Mobile menu: hidden on desktop */
+.navbar__menu-button,
+.navbar__mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .navbar,
+  .navbar--compact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 4.5rem;
+    padding: 0 1.25rem;
+  }
+
+  /* The 4 desktop links move into the menu */
+  .navbar__links {
+    display: none;
+  }
+
+  .navbar__logo,
+  .navbar__icons {
+    justify-self: auto;
+    grid-column: auto;
+  }
+
+  .navbar__icons {
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .navbar__menu-button {
+    display: grid;
+    place-items: center;
+  }
+
+  /* The panel slides under the bar, full width */
+  .navbar__mobile {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 1.25rem 1.5rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .navbar--dark .navbar__mobile {
+    background-color: rgba(11, 11, 11, 0.92);
+  }
+
+  .navbar--light .navbar__mobile {
+    background-color: rgba(252, 242, 227, 0.96);
+  }
+
+  .navbar__mobile-link {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .navbar__mobile-link:last-child {
+    border-bottom: none;
+  }
+}
