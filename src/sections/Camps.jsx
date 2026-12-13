@@ -1,10 +1,12 @@
+import { useState } from "react";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { CAMPS } from "../data/camps";
+import BookingModal from "../components/BookingModal";
+
 import "./Camps.css";
 
 const EASE = [0.22, 1, 0.36, 1];
-const BOOKING_EMAIL = "mogadorwaves@gmail.com"; 
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -12,6 +14,8 @@ const fadeUp = {
 };
 
 function Camps() {
+    const [bookingCamp, setBookingCamp] = useState(null);
+
   return (
     <section className="camps" id="camps" data-theme="light">
       <p className="camps__label">{"//"} Camps</p>
@@ -68,17 +72,18 @@ function Camps() {
               ))}
             </ul>
 
-            <a
+            <button
+              type="button"
               className="camps__book"
-              href={`mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(
-                `Booking request: ${camp.name}`
-              )}`}
+              onClick={() => setBookingCamp(camp)}
             >
               Book a stay <ArrowUpRight size={16} strokeWidth={1.5} />
-            </a>
+            </button>
           </motion.li>
         ))}
       </ul>
+            <BookingModal camp={bookingCamp} onClose={() => setBookingCamp(null)} />
+
     </section>
   );
 }
