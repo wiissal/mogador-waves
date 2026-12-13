@@ -139,6 +139,38 @@
   color: rgba(255, 255, 255, 0.6);
 }
 
+@media (max-width: 768px) {
+  .footer {
+    min-height: auto;
+    padding: 6rem 0 1.5rem;
+  }
+
+  .footer__beyond {
+    padding: 0 1.25rem;
+  }
+
+  /* Brand on top, links underneath and allowed to wrap */
+  .footer__main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    padding: 0 1.25rem 1.5rem;
+  }
+
+  .footer__links {
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+  }
+
+  /* Bottom line: one item per line */
+  .footer__bottom {
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.25rem 1.25rem 0;
+  }
+}
+
 /* People who turn off animations get a row they can scroll themselves */
 @media (prefers-reduced-motion: reduce) {
   .footer__track {
