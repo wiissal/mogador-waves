@@ -103,3 +103,28 @@
   justify-content: space-between;
   font-size: 0.75rem;
 }
+@media (max-width: 768px) {
+  .intro {
+    padding: 1.5rem 1.25rem;
+  }
+
+  /* Each line fits the width: "and Waves Unite." is the longest */
+  .intro__title {
+    font-size: 9.6vw;
+  }
+
+  /* Video circle centred under the headline */
+  .intro__play-wrap {
+    top: calc(100% + 2rem);
+    right: 50%;
+    transform: translateX(50%);
+    width: 5.5rem;
+  }
+
+  .intro__footer {
+    left: 1.25rem;
+    right: 1.25rem;
+    font-size: 0.7rem;
+    align-items: flex-end;
+  }
+}

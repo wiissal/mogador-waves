@@ -7,6 +7,7 @@ import {
 } from "motion/react";
 import LiveClock from "../components/LiveClock";
 import { EVENTS } from "../data/events";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 import "./Schedule.css";
 
 const EASE = [0.76, 0, 0.24, 1];
@@ -19,6 +20,9 @@ const textVariants = {
 };
 
 function Schedule() {
+  const isMobile = useMediaQuery("(max-width: 768px)");
+// On phones the cards are far apart, so the neighbours stay off screen
+const cardStep = isMobile ? 260 : CARD_STEP;
   const sectionRef = useRef(null);
   // [current event, direction: 1 = going down, -1 = going up]
   const [[index, direction], setSlide] = useState([0, 1]);
@@ -63,7 +67,7 @@ function Schedule() {
               alt={isActive ? item.alt : ""}
               initial={false}
               animate={{
-                y: `${offset * CARD_STEP}%`,
+                y: `${offset * cardStep}%`,
                 scale: isActive ? 1 : 0.94,
                 opacity: isActive ? 1 : isNeighbour ? 0.35 : 0,
               }}

@@ -102,4 +102,45 @@
 
 .about__spot-link:hover {
   gap: 0.5rem;
+}@media (max-width: 768px) {
+  .about {
+    min-height: auto;
+    padding: 7rem 1.25rem 4rem;
+  }
+
+  /* Headline on top, text under it, full width */
+  .about__intro {
+    grid-template-columns: 1fr;
+    row-gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .about__title,
+  .about__text {
+    grid-column: 1 / -1;
+  }
+
+  .about__title {
+    font-size: clamp(2.25rem, 10vw, 3rem);
+  }
+
+  /* One spot per row, separated by a line below instead of on the right */
+  .about__spots {
+    grid-template-columns: 1fr;
+  }
+
+  .about__spot,
+  .about__spot:first-child {
+    padding: 1.5rem 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(11, 11, 11, 0.15);
+  }
+
+  .about__spot:last-child {
+    border-bottom: none;
+  }
+
+  .about__spot-name {
+    margin-top: 0.75rem;
+  }
 }

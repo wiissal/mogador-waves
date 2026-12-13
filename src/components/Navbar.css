@@ -14,6 +14,7 @@
     height 0.4s ease,
     background-color 0.4s ease,
     color 0.4s ease;
+    
 }
 
 .navbar__logo {
@@ -87,4 +88,135 @@
 
 .navbar--compact.navbar--light {
   background-color: rgba(252, 242, 227, 0.85);
+}
+/* Mobile menu: hidden on desktop */
+.navbar__menu-button,
+.navbar__mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .navbar,
+  .navbar--compact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 4.5rem;
+    padding: 0 1.25rem;
+  }
+
+  /* Bar background: readable on any section */
+  .navbar {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .navbar.navbar--dark {
+    background-color: rgba(11, 11, 11, 0.55);
+  }
+
+  .navbar.navbar--light {
+    background-color: rgba(252, 242, 227, 0.88);
+  }
+
+  /* At the top of the hero: a soft fade instead of a solid bar */
+  .navbar.navbar--dark:not(.navbar--compact) {
+    background: linear-gradient(to bottom, rgba(11, 11, 11, 0.5), rgba(11, 11, 11, 0));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  /* Menu open: solid black bar that matches the panel */
+  .navbar.navbar--menu-open:is(.navbar--dark, .navbar--light) {
+    background: var(--color-black);
+    color: var(--color-white);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .navbar__links {
+    display: none;
+  }
+
+  .navbar__logo,
+  .navbar__icons {
+    justify-self: auto;
+    grid-column: auto;
+  }
+
+  .navbar__icons {
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .navbar__menu-button {
+    display: grid;
+    place-items: center;
+  }
+
+  /* Full-screen menu panel */
+  .navbar__mobile {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(100svh - 4.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1rem 1.25rem 2rem;
+    background-color: var(--color-black);
+    color: var(--color-white);
+  }
+
+  .navbar__mobile-list {
+    list-style: none;
+  }
+
+  .navbar__mobile-link {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .navbar__mobile-number {
+    width: 1.5rem;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .navbar__mobile-label {
+    flex: 1;
+    font-size: 2.5rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .navbar__mobile-arrow {
+    align-self: center;
+    opacity: 0.4;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .navbar__mobile-link:hover .navbar__mobile-arrow,
+  .navbar__mobile-link:active .navbar__mobile-arrow {
+    transform: translate(3px, -3px);
+    opacity: 1;
+  }
+
+  /* Current section in sand colour */
+  .navbar__mobile-link.is-active .navbar__mobile-label,
+  .navbar__mobile-link.is-active .navbar__mobile-number {
+    color: var(--color-sand);
+  }
+
+  .navbar__mobile-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.55);
+  }
 }
