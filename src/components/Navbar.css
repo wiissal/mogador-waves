@@ -105,7 +105,35 @@
     padding: 0 1.25rem;
   }
 
-  /* The 4 desktop links move into the menu */
+  /* Bar background: readable on any section */
+  .navbar {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .navbar.navbar--dark {
+    background-color: rgba(11, 11, 11, 0.55);
+  }
+
+  .navbar.navbar--light {
+    background-color: rgba(252, 242, 227, 0.88);
+  }
+
+  /* At the top of the hero: a soft fade instead of a solid bar */
+  .navbar.navbar--dark:not(.navbar--compact) {
+    background: linear-gradient(to bottom, rgba(11, 11, 11, 0.5), rgba(11, 11, 11, 0));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  /* Menu open: solid black bar that matches the panel */
+  .navbar.navbar--menu-open:is(.navbar--dark, .navbar--light) {
+    background: var(--color-black);
+    color: var(--color-white);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
   .navbar__links {
     display: none;
   }
@@ -126,58 +154,69 @@
     place-items: center;
   }
 
-  /* The panel slides under the bar, full width */
+  /* Full-screen menu panel */
   .navbar__mobile {
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
+    height: calc(100svh - 4.5rem);
     display: flex;
     flex-direction: column;
-    padding: 0.5rem 1.25rem 1.5rem;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    justify-content: space-between;
+    padding: 1rem 1.25rem 2rem;
+    background-color: var(--color-black);
+    color: var(--color-white);
   }
 
-  .navbar--dark .navbar__mobile {
-    background-color: rgba(11, 11, 11, 0.92);
-  }
-
-  .navbar--light .navbar__mobile {
-    background-color: rgba(252, 242, 227, 0.96);
+  .navbar__mobile-list {
+    list-style: none;
   }
 
   .navbar__mobile-link {
-    padding: 0.9rem 0;
-    border-bottom: 1px solid rgba(128, 128, 128, 0.25);
-    font-size: 1.5rem;
-    letter-spacing: -0.02em;
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   }
 
-  .navbar__mobile-link:last-child {
-    border-bottom: none;
-  }
-   /* On phones the bar always has a background, so icons are readable on any photo */
-  .navbar {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+  .navbar__mobile-number {
+    width: 1.5rem;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.45);
   }
 
-  .navbar.navbar--dark {
-    background-color: rgba(11, 11, 11, 0.55);
+  .navbar__mobile-label {
+    flex: 1;
+    font-size: 2.5rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
   }
 
-  .navbar.navbar--light {
-    background-color: rgba(252, 242, 227, 0.88);
+  .navbar__mobile-arrow {
+    align-self: center;
+    opacity: 0.4;
+    transition: transform 0.3s ease, opacity 0.3s ease;
   }
-    /* At the top of the hero: a soft fade instead of a solid bar */
-  .navbar.navbar--dark:not(.navbar--compact) {
-    background: linear-gradient(
-      to bottom,
-      rgba(11, 11, 11, 0.5),
-      rgba(11, 11, 11, 0)
-    );
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+
+  .navbar__mobile-link:hover .navbar__mobile-arrow,
+  .navbar__mobile-link:active .navbar__mobile-arrow {
+    transform: translate(3px, -3px);
+    opacity: 1;
+  }
+
+  /* Current section in sand colour */
+  .navbar__mobile-link.is-active .navbar__mobile-label,
+  .navbar__mobile-link.is-active .navbar__mobile-number {
+    color: var(--color-sand);
+  }
+
+  .navbar__mobile-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.55);
   }
 }
