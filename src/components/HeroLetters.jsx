@@ -11,7 +11,7 @@ import "./HeroLetters.css";
 
 const ROWS = 5;
 const CLIP_ROWS = [1, 2, 3, 4];
-const NARROW_BOOST = 1.4;
+const NARROW_BOOST = 1.25;
 
 function HeroLetters() {
   const svgRef = useRef(null);
